@@ -1,0 +1,313 @@
+/* =========
+   Shared keyframes
+   ========= */
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(100vh) scale(0.7) rotate(-45deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(50vh) scale(0.85) rotate(-45deg);
+  }
+  100% {
+    transform: translateY(-10vh) scale(1) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUpSoft {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes burstOut {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.3);
+  }
+}
+
+/* =========
+   Result-specific effects
+   ========= */
+
+/* Love: glowing, subtle pulse */
+.result-love .result-frame-inner {
+  animation: fadeInUpSoft 0.5s ease-out;
+}
+
+.rose-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rose-petal {
+  position: absolute;
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(circle at 30% 30%, #ffe4ec 0, #ff6f91 40%, #8b003b 100%);
+  border-radius: 50% 50% 50% 0;
+  opacity: 0.9;
+  transform-origin: center;
+  animation: petalFall 6s linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(180px) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+/* Enemies: shake / lightning */
+.result-enemies {
+  animation: shakeFrame 0.45s ease-in-out 1;
+}
+
+@keyframes shakeFrame {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.lightning-bolt {
+  position: absolute;
+  top: -20px;
+  right: 40px;
+  width: 40px;
+  height: 80px;
+  background: linear-gradient(to bottom, #fff, #ffeb3b);
+  clip-path: polygon(50% 0, 70% 30%, 55% 30%, 85% 70%, 55% 70%, 70% 100%, 30% 60%, 45% 60%, 20% 20%, 45% 20%);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  animation: flashStrike 1s ease-out 1;
+}
+
+@keyframes flashStrike {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Friends: cheerful bounce icons */
+.friend-icon-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.friend-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff 0, #ffeb3b 35%, #ff9800 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  animation: friendBounce 1.4s ease-in-out infinite;
+}
+
+.friend-icon:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.friend-icon:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes friendBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Affection: heart burst */
+.affection-hearts {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.affection-heart {
+  width: 18px;
+  height: 18px;
+  background: #ff99c2;
+  transform: rotate(-45deg);
+  border-radius: 3px;
+  animation: affectionPulse 1.4s ease-in-out infinite;
+}
+
+.affection-heart::before,
+.affection-heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.affection-heart::before {
+  top: -9px;
+  left: 0;
+}
+
+.affection-heart::after {
+  left: 9px;
+  top: 0;
+}
+
+.affection-heart:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.affection-heart:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes affectionPulse {
+  0%,
+  100% {
+    transform: rotate(-45deg) scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Marriage: ring spin */
+.ring-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 4px solid #ffd54f;
+  box-shadow: 0 0 12px rgba(255, 235, 59, 0.9);
+  position: relative;
+  animation: ringSpin 2.4s linear infinite;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 10px;
+  background: linear-gradient(135deg, #fff8e1, #fff176);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes ringSpin {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Siblings: playful wiggle */
+.siblings-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.sibling-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 40% 60% 60% 40%;
+  background: linear-gradient(135deg, #ffcc80, #ffb74d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  animation: siblingWiggle 1.3s ease-in-out infinite;
+}
+
+.sibling-icon:nth-child(2) {
+  border-radius: 60% 40% 40% 60%;
+  animation-delay: 0.18s;
+}
+
+@keyframes siblingWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+

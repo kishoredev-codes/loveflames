@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love Flames ❤️</title>
+
+    <!-- Romantic Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='animations.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Floating background hearts -->
+    <div class="floating-hearts">
+      <span class="heart h1"></span>
+      <span class="heart h2"></span>
+      <span class="heart h3"></span>
+      <span class="heart h4"></span>
+      <span class="heart h5"></span>
+    </div>
+
+    <main class="page-wrapper">
+      <!-- Heart-shaped main container -->
+      <section class="heart-shell">
+        <div class="heart-shell-inner">
+          <header class="app-header">
+            <h1 class="app-title">Love Flames ❤️</h1>
+            <p class="app-subtitle">
+              Discover the spark between you and your special someone.
+            </p>
+          </header>
+
+          <!-- Step 1: Get Started screen -->
+          <div id="start-screen" class="card card-start active">
+            <p class="card-text">
+              A playful FLAMES calculator for love, friendship, marriage, and
+              more. Ready to see your connection?
+            </p>
+            <button id="get-started-btn" class="btn primary-btn">
+              Get Started
+            </button>
+          </div>
+
+          <!-- Step 2: Input form -->
+          <div id="form-screen" class="card card-form hidden">
+            <form id="flames-form" autocomplete="off">
+              <div class="field-group">
+                <label for="name1">Your Name</label>
+                <input
+                  id="name1"
+                  name="name1"
+                  type="text"
+                  placeholder="e.g., Kishore"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="name2">Crush Name</label>
+                <input
+                  id="name2"
+                  name="name2"
+                  type="text"
+                  placeholder="e.g., Priya"
+                  required
+                />
+              </div>
+
+              <button id="check-btn" type="submit" class="btn secondary-btn">
+                Check Relationship
+              </button>
+              <p id="error-text" class="error-text" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Step 3: Result frame -->
+          <section id="result-section" class="result-section hidden">
+            <div id="result-frame" class="result-frame base-frame">
+              <div class="result-content">
+                <h2 id="result-title" class="result-title"></h2>
+                <p id="result-message" class="result-message"></p>
+                <div class="result-visual">
+                  <img
+                    id="result-image"
+                    src=""
+                    alt=""
+                    class="result-image hidden"
+                  />
+                  <!-- Special visual layers per result are created dynamically via JS -->
+                  <div id="result-extra" class="result-extra"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- Romantic background music (user should place the file in static/assets) -->
+    <audio
+      id="love-music"
+      src="{{ url_for('static', filename='assets/romantic.mp3') }}"
+      preload="auto"
+      loop
+    ></audio>
+
+    <!-- Confetti / heart burst container -->
+    <div id="fx-layer"></div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
+
